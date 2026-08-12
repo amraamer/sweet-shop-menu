@@ -32,6 +32,7 @@ export default function AdminQRPage() {
         const { data: resData } = await supabase
           .from('restaurants')
           .select('*')
+          .order('created_at', { ascending: false })
           .limit(1)
           .maybeSingle();
 
