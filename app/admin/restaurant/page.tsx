@@ -28,7 +28,12 @@ export default function RestaurantSettingsPage() {
       try {
         setLoading(true);
         const supabase = createClient();
-        const { data } = await supabase.from('restaurants').select('*').limit(1).maybeSingle();
+        const { data } = await supabase
+          .from('restaurants')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
 
         if (data) {
           setRestaurant(data);
@@ -50,7 +55,17 @@ export default function RestaurantSettingsPage() {
     try {
       const supabase = createClient();
 
-      if (restaurant.id) {
+      // Check if any restaurant row already exists
+      const { data: existing } = await supabase
+        .from('restaurants')
+        .select('id')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const targetId = restaurant.id || existing?.id;
+
+      if (targetId) {
         const { error } = await supabase
           .from('restaurants')
           .update({
@@ -62,9 +77,10 @@ export default function RestaurantSettingsPage() {
             phone: restaurant.phone,
             currency: restaurant.currency,
           })
-          .eq('id', restaurant.id);
+          .eq('id', targetId);
 
         if (error) throw error;
+        setRestaurant((prev) => ({ ...prev, id: targetId }));
       } else {
         const { data, error } = await supabase
           .from('restaurants')
