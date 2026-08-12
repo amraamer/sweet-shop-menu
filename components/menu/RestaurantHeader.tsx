@@ -27,14 +27,14 @@ export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) 
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
       </div>
 
       {/* Restaurant Info Bar */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative -mt-12 pb-5">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative pb-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4">
-          {/* Logo */}
-          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-white bg-white shadow-md overflow-hidden flex-shrink-0">
+          {/* Logo with clean top overlap */}
+          <div className="relative -mt-12 sm:-mt-14 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-white bg-white shadow-md overflow-hidden flex-shrink-0 z-10">
             {restaurant.logo_url ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -49,9 +49,9 @@ export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) 
             )}
           </div>
 
-          {/* Details */}
-          <div className="flex-1 space-y-1.5 pt-1">
-            <div className="flex items-center gap-2">
+          {/* Details on clean white background */}
+          <div className="flex-1 space-y-1.5 pt-2 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 {restaurant.name}
               </h1>
