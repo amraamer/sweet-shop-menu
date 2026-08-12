@@ -35,6 +35,7 @@ export default function AdminDashboardPage() {
         const { data: resData } = await supabase
           .from('restaurants')
           .select('*')
+          .order('created_at', { ascending: false })
           .limit(1)
           .maybeSingle();
 
