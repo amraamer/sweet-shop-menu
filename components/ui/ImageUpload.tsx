@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Upload, X, Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 interface ImageUploadProps {
@@ -17,7 +17,7 @@ export default function ImageUpload({
   onChange,
   onRemove,
   bucketName = 'menu-images',
-  label = 'Upload Image',
+  label = 'رفع صورة',
 }: ImageUploadProps) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,23 +28,21 @@ export default function ImageUpload({
 
     setError(null);
 
-    // Validate file type
     if (!file.type.startsWith('image/')) {
-      setError('Please upload an image file (PNG, JPG, WEBP).');
+      setError('يرجى اختيار ملف صورة صالح (PNG, JPG, WEBP).');
       return;
     }
 
-    // Validate size (2MB)
     const MAX_SIZE = 2 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
-      setError('Image size must be less than 2MB.');
+      setError('يجب أن يكون حجم الصورة أقل من 2 ميجابايت.');
       return;
     }
 
     try {
       setUploading(true);
       const supabase = createClient();
-      
+
       const fileExt = file.name.split('.').pop();
       const fileName = `${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
       const filePath = `items/${fileName}`;
@@ -60,7 +58,6 @@ export default function ImageUpload({
         throw uploadError;
       }
 
-      // Get public URL
       const { data } = supabase.storage
         .from(bucketName)
         .getPublicUrl(filePath);
@@ -68,9 +65,10 @@ export default function ImageUpload({
       if (data?.publicUrl) {
         onChange(data.publicUrl);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error uploading image:', err);
-      setError(err.message || 'Failed to upload image to Supabase Storage.');
+      const message = err instanceof Error ? err.message : 'فشل رفع الصورة إلى Supabase Storage.';
+      setError(message);
     } finally {
       setUploading(false);
     }
@@ -78,14 +76,14 @@ export default function ImageUpload({
 
   return (
     <div className="w-full space-y-2">
-      {label && <label className="block text-sm font-medium text-slate-700">{label}</label>}
+      {label && <label className="block text-xs font-bold text-slate-700">{label}</label>}
 
       {value ? (
         <div className="relative aspect-video w-full max-h-48 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
-            alt="Uploaded preview"
+            alt="معاينة الصورة"
             className="h-full w-full object-cover rounded-xl"
           />
           <button
@@ -94,8 +92,8 @@ export default function ImageUpload({
               if (onRemove) onRemove();
               else onChange('');
             }}
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-slate-900/70 text-white hover:bg-red-600 transition shadow-md"
-            title="Remove image"
+            className="absolute top-2 end-2 p-1.5 rounded-full bg-slate-900/70 text-white hover:bg-red-600 transition shadow-md"
+            title="حذف الصورة"
           >
             <X className="w-4 h-4" />
           </button>
@@ -111,9 +109,9 @@ export default function ImageUpload({
               </div>
             )}
             <p className="text-sm font-medium text-slate-700">
-              {uploading ? 'Uploading to Supabase...' : 'Click or drag image to upload'}
+              {uploading ? 'جاري رفع الصورة...' : 'اضغط لاختيار صورة'}
             </p>
-            <p className="text-xs text-slate-500 mt-1">PNG, JPG, WEBP (Max 2MB)</p>
+            <p className="text-xs text-slate-500 mt-1">PNG, JPG, WEBP (بحد أقصى 2MB)</p>
           </div>
           <input
             type="file"

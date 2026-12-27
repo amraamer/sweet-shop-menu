@@ -10,7 +10,7 @@ interface RestaurantHeaderProps {
 
 export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) {
   return (
-    <div className="relative bg-white shadow-sm border-b border-slate-100 overflow-hidden">
+    <div className="relative bg-white shadow-sm border-b border-amber-100 overflow-hidden">
       {/* Cover Image */}
       <div className="relative h-44 sm:h-56 w-full bg-slate-900 overflow-hidden">
         {restaurant.cover_image_url ? (
@@ -21,8 +21,8 @@ export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) 
             className="w-full h-full object-cover opacity-90"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-r from-brand-600 to-amber-500 flex items-center justify-center">
-            <span className="text-white/20 text-4xl font-extrabold tracking-widest uppercase">
+          <div className="w-full h-full bg-gradient-to-l from-brand-700 via-brand-600 to-amber-500 flex items-center justify-center">
+            <span className="text-white/20 text-3xl sm:text-5xl font-extrabold tracking-wide">
               {restaurant.name}
             </span>
           </div>
@@ -43,20 +43,20 @@ export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) 
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold text-2xl">
+              <div className="w-full h-full bg-brand-100 flex items-center justify-center text-brand-700 font-black text-2xl">
                 {restaurant.name.charAt(0)}
               </div>
             )}
           </div>
 
-          {/* Details on clean white background */}
+          {/* Details */}
           <div className="flex-1 space-y-1.5 pt-2 sm:pt-4">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 {restaurant.name}
               </h1>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                <Sparkles className="w-3 h-3 fill-emerald-500" /> Live Menu
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                <Sparkles className="w-3 h-3 fill-amber-500 text-amber-600" /> المنيو الإلكتروني
               </span>
             </div>
 
@@ -70,7 +70,7 @@ export default function RestaurantHeader({ restaurant }: RestaurantHeaderProps) 
             {restaurant.phone && (
               <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-600">
                 <Phone className="w-4 h-4 text-brand-500 flex-shrink-0" />
-                <a href={`tel:${restaurant.phone}`} className="hover:text-brand-600 transition">
+                <a href={`tel:${restaurant.phone}`} dir="ltr" className="hover:text-brand-600 transition font-medium">
                   {restaurant.phone}
                 </a>
               </div>

@@ -16,7 +16,7 @@ export default function CategoryNav({
   onSelectCategory,
 }: CategoryNavProps) {
   return (
-    <div className="sticky top-0 z-30 glass-effect border-b border-slate-200/80 shadow-xs py-2.5 px-4">
+    <div className="sticky top-0 z-30 glass-effect border-b border-amber-200/70 shadow-xs py-2.5 px-4">
       <div className="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button
           onClick={() => onSelectCategory(null)}
@@ -27,7 +27,7 @@ export default function CategoryNav({
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           )}
         >
-          All Items
+          جميع الأصناف
         </button>
 
         {categories.map((cat) => {

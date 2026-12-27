@@ -1,7 +1,14 @@
-export type FoodType = 'veg' | 'non-veg';
+export type SweetType = 'oriental' | 'western' | 'drinks';
+
+export interface ItemVariant {
+  label: string;
+  price: number;
+  discount_price?: number | null;
+}
 
 export interface Restaurant {
   id: string;
+  owner_id?: string | null;
   name: string;
   slug: string;
   logo_url: string | null;
@@ -30,7 +37,9 @@ export interface MenuItem {
   image_url: string | null;
   price: number;
   discount_price: number | null;
-  food_type: FoodType;
+  food_type?: string;
+  sweet_type?: SweetType;
+  variants?: ItemVariant[];
   is_available: boolean;
   is_popular: boolean;
   created_at: string;
