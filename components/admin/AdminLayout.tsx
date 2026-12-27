@@ -33,12 +33,16 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     async function checkUser() {
       const supabase = createClient();
       const { data } = await supabase.auth.getUser();
-      if (data?.user?.email) {
+      if (!data?.user) {
+        router.replace('/admin/login');
+        return;
+      }
+      if (data.user.email) {
         setUserEmail(data.user.email);
       }
     }
     checkUser();
-  }, []);
+  }, [router]);
 
   const handleLogout = async () => {
     const supabase = createClient();

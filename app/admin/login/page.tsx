@@ -113,18 +113,11 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        {/* Demo Mode Direct Link Note */}
-        <div className="pt-4 border-t border-slate-100 text-center space-y-2">
+        {/* Security Note */}
+        <div className="pt-4 border-t border-slate-100 text-center">
           <p className="text-xs text-slate-400">
-            Testing without Supabase Auth setup yet?
+            Protected Admin Portal • Supabase Authentication Required
           </p>
-          <button
-            type="button"
-            onClick={() => router.push('/admin/dashboard')}
-            className="text-xs font-bold text-brand-600 hover:underline"
-          >
-            Continue as Guest Admin (Demo Mode) →
-          </button>
         </div>
       </div>
     </div>
